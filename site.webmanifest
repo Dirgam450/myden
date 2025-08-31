@@ -1,0 +1,56 @@
+{
+    "name": "ميدان المعرفة - منصة التعلم الإسلامي التفاعلي",
+    "short_name": "ميدان المعرفة",
+    "description": "منصة تعليمية إسلامية تفاعلية تقدم مسابقات في العلوم الإسلامية المختلفة",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#2E8B57",
+    "orientation": "portrait-primary",
+    "lang": "ar",
+    "dir": "rtl",
+    "icons": [
+        {
+            "src": "/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable any"
+        },
+        {
+            "src": "/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable any"
+        },
+        {
+            "src": "/icon-apple-touch.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "categories": ["education", "religious", "learning", "quiz"],
+    "screenshots": [
+        {
+            "src": "/screenshot-desktop.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide"
+        },
+        {
+            "src": "/screenshot-mobile.png",
+            "sizes": "750x1334",
+            "type": "image/png",
+            "form_factor": "narrow"
+        }
+    ],
+    "related_applications": [
+        {
+            "platform": "webapp",
+            "url": "https://knowledge-arena.com/"
+        }
+    ],
+    "prefer_related_applications": false,
+    "scope": "/",
+    "id": "knowledge-arena-pwa"
+}

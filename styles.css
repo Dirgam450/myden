@@ -1,0 +1,989 @@
+/* Import Rubik font for better readability */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
+
+/* Enhanced Navbar Styles - Mobile Optimized */
+.navbar-enhanced {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95) 0%, 
+        rgba(240, 248, 255, 0.95) 50%, 
+        rgba(236, 253, 245, 0.95) 100%);
+    box-shadow: 
+        0 4px 15px -3px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Website Background Islamic Emojis */
+.fixed.inset-0.pointer-events-none {
+    z-index: 0;
+}
+
+/* Ensure content appears above background emojis */
+nav, .container, .screen, #popup-overlay {
+    position: relative;
+    z-index: 10;
+}
+
+/* Ensure all main content containers are above background */
+.bg-white, .shadow-lg, .shadow-xl {
+    position: relative;
+    z-index: 15;
+}
+
+/* Mobile responsive adjustments for background emojis */
+@media (max-width: 640px) {
+    .fixed.inset-0.pointer-events-none .absolute {
+        font-size: 1rem !important;
+    }
+    
+    /* Hide some background emojis on mobile for cleaner look */
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(8),
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(9),
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(15),
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(16) {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .fixed.inset-0.pointer-events-none .absolute {
+        font-size: 0.875rem !important;
+    }
+    
+    /* Hide more emojis on very small screens */
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(6),
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(7),
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(12),
+    .fixed.inset-0.pointer-events-none .absolute:nth-child(13) {
+        display: none !important;
+    }
+}
+
+/* Background Islamic Emojis Animations - Lighter Movement */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(1deg);
+    }
+}
+
+@keyframes float-slow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(-2deg);
+    }
+}
+
+@keyframes float-delayed {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-4px) rotate(0.5deg);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+    animation: float-delayed 5s ease-in-out infinite 1s;
+}
+
+/* Static Logo - No Animations (Completely Static) */
+.nav-logo-static {
+    position: relative;
+    /* No animations or hover effects */
+}
+
+.nav-logo-static img {
+    transition: none; /* Remove any image transitions */
+}
+
+.nav-logo-static:hover {
+    transform: none; /* No hover transform */
+}
+
+/* Remove any pseudo-elements that might add animations */
+.nav-logo-static::before,
+.nav-logo-static::after {
+    display: none;
+}
+
+/* Legacy nav-logo class - also make static */
+.nav-logo {
+    position: relative;
+    /* Removed all animations and hover effects */
+}
+
+.nav-logo::before,
+.nav-logo::after {
+    display: none;
+}
+
+.nav-logo:hover::before {
+    display: none;
+}
+
+/* Mobile Responsive Adjustments - Enhanced */
+@media (max-width: 640px) {
+    .container {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    /* Optimize navbar height for mobile */
+    nav {
+        min-height: 3.5rem;
+    }
+    
+    /* Mobile logo adjustments */
+    .nav-logo-static {
+        font-size: 0.875rem !important;
+    }
+    
+    /* Mobile user info adjustments */
+    #user-info {
+        font-size: 0.625rem;
+        padding: 0.25rem 0.5rem;
+        min-width: 4rem;
+        max-width: 6rem;
+    }
+    
+    /* Mobile logout button */
+    #logout-btn {
+        padding: 0.25rem;
+        font-size: 0.625rem;
+    }
+    
+    /* Mobile notification bell */
+    .notification-bell {
+        padding: 0.375rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ultra-mobile adjustments */
+    nav {
+        min-height: 3rem;
+    }
+    
+    .nav-logo-static {
+        font-size: 0.75rem !important;
+    }
+    
+    #user-info {
+        font-size: 0.5rem;
+        min-width: 3.5rem;
+        max-width: 5rem;
+        padding: 0.125rem 0.375rem;
+    }
+}
+
+/* Ensure proper spacing on tablet */
+@media (max-width: 768px) and (min-width: 641px) {
+    .nav-logo-static {
+        font-size: 1rem;
+    }
+    
+    #user-info {
+        min-width: 6rem;
+        max-width: 8rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    #logout-btn {
+        min-width: auto;
+    }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1024px) {
+    /* Full size elements */
+    #user-info {
+        max-width: none;
+    }
+    
+    .nav-logo-static {
+        font-size: 1.5rem;
+    }
+}
+
+/* Enhanced Notification Bell */
+.notification-bell {
+    position: relative;
+    overflow: visible;
+}
+
+.notification-bell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(46, 139, 87, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+.notification-bell:hover::before {
+    width: 150%;
+    height: 150%;
+}
+
+/* Notification Badge Enhanced */
+.notification-badge {
+    animation: badgePulse 2s infinite;
+    background: linear-gradient(45deg, #ef4444, #f97316, #ef4444);
+    background-size: 200% 200%;
+    animation: badgePulse 2s infinite, gradientShift 3s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* User Info Card Enhancement */
+#user-info {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#user-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(46, 139, 87, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+#user-info:hover::before {
+    left: 100%;
+}
+
+#user-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.15);
+    border-color: rgba(46, 139, 87, 0.3);
+}
+
+/* Logout Button Enhancement */
+#logout-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#logout-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+#logout-btn:hover::before {
+    left: 100%;
+}
+
+#logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px -6px rgba(239, 68, 68, 0.3);
+}
+
+/* Notification Tooltip Enhancement */
+.notification-tooltip {
+    position: absolute;
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(75, 85, 99, 0.3);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Background emojis floating animations only */
+@keyframes backgroundFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* Remove logo dot animation */
+.nav-logo .absolute {
+    animation: none;
+}
+
+/* Smooth Scroll Behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Enhanced Glass Effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: block !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Timer warning animation */
+.timer.warning {
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Custom Islamic colors for Tailwind */
+:root {
+    --islamic-green: #2E8B57;
+    --islamic-blue: #4682B4;
+    --islamic-gold: #FFD700;
+}
+
+/* Additional utility classes */
+.pointer-events-none {
+    pointer-events: none;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Custom scrollbar for review section */
+.max-h-96::-webkit-scrollbar {
+    width: 6px;
+}
+
+.max-h-96::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.max-h-96::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.max-h-96::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* RTL specific adjustments */
+html[dir="rtl"] .grid {
+    direction: rtl;
+}
+
+/* Mobile responsiveness adjustments */
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .text-4xl {
+        font-size: 2rem;
+    }
+    
+    .text-3xl {
+        font-size: 1.75rem;
+    }
+}
+
+/* Loading animation for future use */
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--islamic-green);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Navigation Bar Styles */
+.navbar-shadow {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Notification Bell Animation */
+.notification-bell:hover {
+    animation: bellRing 0.5s ease-in-out, bellGlow 0.5s ease-in-out;
+}
+
+@keyframes bellRing {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
+    20%, 40%, 60%, 80% { transform: rotate(10deg); }
+}
+
+@keyframes bellGlow {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(46, 139, 87, 0.2);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(46, 139, 87, 0.4), 0 0 20px rgba(46, 139, 87, 0.3);
+    }
+}
+
+/* Notification Badge Pulse */
+.notification-badge {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Popup Notification Animations */
+.popup-overlay {
+    backdrop-filter: blur(2px);
+    transition: all 0.3s ease;
+}
+
+.popup-notification {
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.popup-notification.scale-100 {
+    transform: scale(1);
+}
+
+.popup-notification.scale-95 {
+    transform: scale(0.95);
+}
+
+/* Notification Card Hover Effect */
+.notification-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Priority Indicators */
+.priority-1 { border-left-color: #10B981; } /* Green */
+.priority-2 { border-left-color: #F59E0B; } /* Yellow */
+.priority-3 { border-left-color: #EF4444; } /* Red */
+.priority-4 { border-left-color: #8B5CF6; animation: priorityBlink 1s infinite; } /* Purple with blink */
+
+@keyframes priorityBlink {
+    0%, 100% { border-left-color: #8B5CF6; }
+    50% { border-left-color: #EC4899; }
+}
+
+/* Admin Panel Enhancements */
+.admin-card {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.admin-card:hover {
+    border-color: var(--islamic-green);
+    transform: translateY(-1px);
+}
+
+/* Form Input Focus States */
+.form-input:focus {
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+    border-color: var(--islamic-green);
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+    .nav-logo {
+        font-size: 1.25rem;
+    }
+    
+    .nav-logo span:first-child {
+        font-size: 1.5rem;
+    }
+}
+
+/* Success/Error Message Animations */
+.toast {
+    animation: slideIn 0.3s ease-out;
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+}
+
+.toast.info {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Loading States */
+.btn-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -8px 0 0 -8px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-right-color: transparent;
+    animation: spin 0.75s linear infinite;
+}
+
+/* Share Button Styles */
+#share-leaderboard-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+#share-leaderboard-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+#share-leaderboard-btn:hover::before {
+    left: 100%;
+}
+
+/* Share button pulse animation */
+@keyframes shareGlow {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(147, 51, 234, 0.5);
+    }
+}
+
+#share-leaderboard-btn:hover {
+    animation: shareGlow 2s infinite;
+}
+
+/* Canvas positioning */
+#leaderboard-canvas {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+}
+
+/* Download success animation */
+@keyframes downloadSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.download-success {
+    animation: downloadSuccess 0.6s ease-in-out;
+}
+
+/* New Button Styles - From Uiverse.io by BHARGAVPATEL1244 */
+button {
+    outline: none;
+    cursor: pointer;
+    border: none;
+    padding: 0.9rem 2rem;
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 0.05rem;
+    font-weight: 700;
+    font-size: 17px;
+    border-radius: 500px;
+    overflow: hidden;
+    background: #66ff66;
+    color: #ffffff !important; /* Force white text for better visibility */
+}
+
+button span {
+    position: relative;
+    z-index: 10;
+    transition: color 0.4s;
+    color: #ffffff !important; /* Ensure span text is always white initially */
+}
+
+button:hover span {
+    color: #000000 !important; /* Black text on hover for contrast */
+}
+
+/* Override for buttons with specific color schemes */
+button.bg-red-500, button.bg-gray-500, button.bg-blue-500,
+button[class*="bg-red-"], button[class*="bg-gray-"], button[class*="bg-blue-"],
+button[class*="bg-islamic-"], button[class*="bg-gradient-"] {
+    color: #ffffff !important;
+}
+
+button.bg-red-500 span, button.bg-gray-500 span, button.bg-blue-500 span,
+button[class*="bg-red-"] span, button[class*="bg-gray-"] span, button[class*="bg-blue-"] span,
+button[class*="bg-islamic-"] span, button[class*="bg-gradient-"] span {
+    color: #ffffff !important;
+}
+
+button.bg-red-500:hover span, button.bg-gray-500:hover span, button.bg-blue-500:hover span,
+button[class*="bg-red-"]:hover span, button[class*="bg-gray-"]:hover span, button[class*="bg-blue-"]:hover span,
+button[class*="bg-islamic-"]:hover span, button[class*="bg-gradient-"]:hover span {
+    color: #000000 !important;
+}
+
+/* Special handling for light colored buttons */
+button.bg-white, button[class*="bg-gray-100"], button[class*="bg-gray-200"] {
+    color: #000000 !important;
+    background: #f8f9fa;
+}
+
+button.bg-white span, button[class*="bg-gray-100"] span, button[class*="bg-gray-200"] span {
+    color: #000000 !important;
+}
+
+button.bg-white:hover span, button[class*="bg-gray-100"]:hover span, button[class*="bg-gray-200"]:hover span {
+    color: #ffffff !important;
+}
+
+button::before,
+button::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+button::before {
+    content: "";
+    background: #000;
+    width: 120%;
+    left: -10%;
+    transform: skew(30deg);
+    transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+button:hover::before {
+    transform: translate3d(100%, 0, 0);
+}
+
+/* Additional fixes for specific button types */
+/* Category selection buttons */
+.category-card {
+    color: #374151 !important; /* Dark gray text */
+}
+
+.category-card h3 {
+    color: #1f2937 !important; /* Darker text for headings */
+}
+
+/* Mode selection buttons */
+.mode-btn {
+    color: inherit !important;
+    background: inherit !important;
+    border: inherit !important;
+}
+
+.mode-btn span:first-child {
+    color: inherit !important;
+}
+
+.mode-btn span:last-child {
+    color: inherit !important;
+}
+
+/* Specific styles for single player button */
+#single-player-btn {
+    background: #ffffff !important;
+    color: #2E8B57 !important;
+    border: 2px solid #2E8B57 !important;
+}
+
+#single-player-btn span {
+    color: #2E8B57 !important;
+}
+
+#single-player-btn:hover {
+    background: #2E8B57 !important;
+    color: #ffffff !important;
+}
+
+#single-player-btn:hover span {
+    color: #ffffff !important;
+}
+
+/* Specific styles for multiplayer button */
+#multiplayer-btn {
+    background: #ffffff !important;
+    color: #4682B4 !important;
+    border: 2px solid #4682B4 !important;
+}
+
+#multiplayer-btn span {
+    color: #4682B4 !important;
+}
+
+#multiplayer-btn:hover {
+    background: #4682B4 !important;
+    color: #ffffff !important;
+}
+
+#multiplayer-btn:hover span {
+    color: #ffffff !important;
+}
+
+/* Disable the global button animation for mode buttons */
+#single-player-btn::before,
+#multiplayer-btn::before {
+    display: none !important;
+}
+
+/* Notification bell */
+#notification-bell {
+    color: #6b7280 !important;
+}
+
+#notification-bell:hover {
+    color: #2E8B57 !important;
+}
+
+/* Answer buttons in quiz */
+.answer-option {
+    color: #374151 !important;
+    background: #ffffff !important;
+    border: 2px solid #e5e7eb !important;
+}
+
+.answer-option:hover {
+    color: #ffffff !important;
+    background: #2E8B57 !important;
+    border-color: #2E8B57 !important;
+}
+
+.answer-option.selected {
+    color: #ffffff !important;
+    background: #2E8B57 !important;
+    border-color: #2E8B57 !important;
+}
+
+.answer-option.correct {
+    color: #ffffff !important;
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+}
+
+.answer-option.incorrect {
+    color: #ffffff !important;
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+}
+
+/* Quiz Answer Options - Override global button styles */
+#answers-container button {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    border: 2px solid #d1d5db !important;
+    font-weight: 600 !important;
+    padding: 1.5rem !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.3s ease !important;
+    position: relative;
+    overflow: visible !important;
+    z-index: 1;
+}
+
+#answers-container button span {
+    color: #1f2937 !important;
+    z-index: 10;
+    position: relative;
+}
+
+#answers-container button:hover {
+    background: #2E8B57 !important;
+    color: #ffffff !important;
+    border-color: #2E8B57 !important;
+    transform: translateY(-2px) !important;
+}
+
+#answers-container button:hover span {
+    color: #ffffff !important;
+}
+
+/* Override the ::before pseudo-element for quiz buttons */
+#answers-container button::before {
+    display: none !important;
+}
+
+/* Selected/Correct/Incorrect states */
+#answers-container button.bg-green-500 {
+    background: #10b981 !important;
+    color: #ffffff !important;
+    border-color: #10b981 !important;
+}
+
+#answers-container button.bg-green-500 span {
+    color: #ffffff !important;
+}
+
+#answers-container button.bg-red-500 {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+}
+
+#answers-container button.bg-red-500 span {
+    color: #ffffff !important;
+}
+
+/* Additional override for any Tailwind classes that might interfere */
+#answers-container button.text-gray-800 {
+    color: #1f2937 !important;
+}
+
+#answers-container button.text-gray-800 span {
+    color: #1f2937 !important;
+}
+
+#answers-container button.hover\:text-white:hover {
+    color: #ffffff !important;
+}
+
+#answers-container button.hover\:text-white:hover span {
+    color: #ffffff !important;
+}
+
+/* Force visibility for all text elements in quiz buttons */
+#answers-container button * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ensure proper contrast for disabled buttons */
+#answers-container button.pointer-events-none {
+    opacity: 0.75 !important;
+}
+
+#answers-container button.pointer-events-none span {
+    opacity: 1 !important;
+}
+
+/* Test buttons in admin panel */
+.test-button {
+    color: #ffffff !important;
+    background: #3b82f6 !important;
+}
+
+.test-button span {
+    color: #ffffff !important;
+}
+
+.test-button:hover {
+    background: #2563eb !important;
+}
+
+.test-button:hover span {
+    color: #000000 !important;
+}
